@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jnana Boyapati, robotics and machine learning engineer</title>
-  <meta name="description" content="Jnana Boyapati builds learning systems for robots: LLM-guided policy search for a quadruped, visual odometry and autonomous driving in simulation.">
+  <meta name="description" content="Jnana Boyapati builds learning systems for robots: quadruped motor skills learned through a vision-language model, visual odometry and autonomous driving in simulation.">
   <meta name="theme-color" content="#080605">
   <meta property="og:title" content="Jnana Boyapati, robotics and machine learning engineer">
-  <meta property="og:description" content="LLM-guided policy search, reinforcement learning, visual odometry and autonomous driving in simulation.">
+  <meta property="og:description" content="Quadruped motor skills learned through a vision-language model, visual odometry and autonomous driving in simulation.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,8 +52,8 @@
           <li class="lineup__item" style="--i: 0">
             <a class="lineup__link" href="#research">
               <span class="lineup__n">1</span>
-              <span class="lineup__name">Quadruped policy search</span>
-              <span class="lineup__line">LLM-written keyframes, scored in MuJoCo</span>
+              <span class="lineup__name">Self-improving quadruped</span>
+              <span class="lineup__line">A frozen VLM writes and refines its controllers</span>
               <span class="lineup__meta">Ongoing research</span>
             </a>
           </li>
@@ -77,22 +77,22 @@
       </div>
     </header>
 
-    <!-- Project 1: the marker, the head, the research loop running, then a pinned run through its four stages -->
+    <!-- Project 1: the marker, the head, the self-improvement loop running, then a pinned run through what I did -->
     <section class="chapter" id="research" aria-labelledby="research-h">
       <div class="container chapter__intro">
-        <p class="marker" data-reveal><span class="marker__n">Project 1 of 3</span><span class="marker__title">LLM-guided policy search for quadruped motion</span><span class="marker__meta">Ongoing research</span></p>
+        <p class="marker" data-reveal><span class="marker__n">Project 1 of 3</span><span class="marker__title">Vision-language models as policy optimizers for quadruped motor skills</span><span class="marker__meta">Ongoing research</span></p>
         <div class="chapter__head">
-          <h2 id="research-h">Keyframes written by a language model</h2>
-          <p class="lead">I adapted an LLM-centered policy-search framework for a simulated Unitree quadruped.</p>
+          <h2 id="research-h">Motor skills, refined from experience</h2>
+          <p class="lead">I built a loop where a frozen vision-language model writes and refines Unitree Go2 controllers.</p>
         </div>
         <div class="chapter__loop">
         <figure class="loop" data-loop aria-labelledby="loop-cap">
-          <ol class="loop__stations" aria-label="Diagram of the LLM-guided policy search loop">
-            <li class="loop__station keep-motion" style="--i: 0"><span class="loop__label">Task, in plain language</span></li>
-            <li class="loop__station keep-motion" style="--i: 1"><span class="loop__label">LLM writes keyframes</span></li>
-            <li class="loop__station keep-motion" style="--i: 2"><span class="loop__label">Restricted code execution</span></li>
-            <li class="loop__station keep-motion" style="--i: 3"><span class="loop__label">MuJoCo rollout</span></li>
-            <li class="loop__station keep-motion" style="--i: 4"><span class="loop__label">Decomposed reward</span></li>
+          <ol class="loop__stations" aria-label="Diagram of the self-improvement loop">
+            <li class="loop__station keep-motion" style="--i: 0"><span class="loop__label">Prior knowledge</span></li>
+            <li class="loop__station keep-motion" style="--i: 1"><span class="loop__label">VLM writes a policy</span></li>
+            <li class="loop__station keep-motion" style="--i: 2"><span class="loop__label">Joint-level controller</span></li>
+            <li class="loop__station keep-motion" style="--i: 3"><span class="loop__label">Go2 executes</span></li>
+            <li class="loop__station keep-motion" style="--i: 4"><span class="loop__label">Video, statistics, reward</span></li>
           </ol>
           <div class="loop__track" aria-hidden="true">
             <span class="loop__tick" style="--x: 9.5%"></span>
@@ -104,10 +104,10 @@
             <span class="loop__runner loop__runner--back keep-motion"><span class="loop__packet loop__packet--gold"></span></span>
             <span class="loop__runner loop__runner--up keep-motion"><span class="loop__packet loop__packet--gold"></span></span>
             <span class="loop__head"></span>
-            <span class="loop__return-label">Feedback into the next prompt</span>
+            <span class="loop__return-label">Experience into the next update</span>
           </div>
           <figcaption class="loop__foot">
-            <p id="loop-cap" class="visually-hidden">The research loop: a task in plain language, an LLM writes keyframes, restricted code execution, a MuJoCo rollout, a decomposed reward, and feedback into the next prompt.</p>
+            <p id="loop-cap" class="visually-hidden">The research loop: prior knowledge about the task, robot and strategy; a frozen vision-language model writes a policy; a joint-level controller runs on the Unitree Go2; video, execution statistics and reward come back as experience for the next policy update.</p>
             <button class="btn btn--quiet btn--small" type="button" data-loop-toggle aria-label="Pause the diagram animation">Pause</button>
           </figcaption>
         </figure>
@@ -117,26 +117,26 @@
         <div class="chapter__pin">
           <div class="container chapter__in">
             <div class="chapter__count" aria-hidden="true">
-              <span><b>20</b><small>simulated tasks</small></span>
-              <span><b>3</b><small>reward terms, scored apart</small></span>
-              <span><b>5</b><small>external participants</small></span>
+              <span><b>0</b><small>motor primitives provided</small></span>
+              <span><b>3</b><small>policy representations</small></span>
+              <span><b>4</b><small>simulated Go2 tasks</small></span>
             </div>
             <ol class="chapter__steps">
               <li class="chapter__step">
-                <h3>Prompt</h3>
-                <p>The LLM writes executable keyframes for 20 locomotion, balance and behavior tasks.</p>
+                <h3>Write</h3>
+                <p>A frozen VLM writes reactive, joint-level controllers, with no library of motor primitives.</p>
               </li>
               <li class="chapter__step">
-                <h3>Integrate</h3>
-                <p>One configuration-driven pipeline, from prompt to feedback.</p>
+                <h3>Refine</h3>
+                <p>Each update reads video, execution statistics, reward and the history of past policies.</p>
               </li>
               <li class="chapter__step">
-                <h3>Score</h3>
-                <p>Reward split into displacement, lateral drift and pose stability, to help refine failures.</p>
+                <h3>Represent</h3>
+                <p>I compared executable code, code-generated locally linear controllers and neural networks as policies.</p>
               </li>
               <li class="chapter__step">
                 <h3>Compare</h3>
-                <p>Against CMA-ES, CEM and PI², and a blinded pilot with five external participants.</p>
+                <p>Four simulated Go2 tasks against PPO, SAC, DreamerV3 and CMA-ES, plus a real-robot pilot.</p>
               </li>
             </ol>
           </div>
