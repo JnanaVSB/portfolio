@@ -1,0 +1,35 @@
+:root {
+  color-scheme: dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.0625rem; --text-xl: 1.5rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display: clamp(3rem, 9.6vw, 9rem);
+  --text-display-s: clamp(2rem, 3vw + 0.75rem, 3.5rem);
+  --text-section: clamp(2rem, 2.2vw + 1rem, 3.25rem);
+  --text-step: clamp(1.75rem, 1.6vw + 1rem, 2.625rem);
+  --text-figure: clamp(4.5rem, 9vw, 8.5rem);
+  --text-title: clamp(1.25rem, 0.6vw + 0.95rem, 1.5rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --nav-h: 64px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Ground: near-black, warmed toward the red so the black never reads blue */
+  --color-paper: oklch(12.5% 0.005 40); --color-paper-2: oklch(16.5% 0.007 40); --color-paper-3: oklch(9% 0.004 40);
+  --color-ink: oklch(95% 0.008 85); --color-ink-2: oklch(84% 0.01 85); --color-muted: oklch(68% 0.012 70); --color-muted-2: oklch(55% 0.01 60);
+  --color-rule: oklch(27% 0.01 50); --color-rule-2: oklch(20% 0.008 50);
+  /* Signal: red marks the action and the live state */
+  --color-accent: oklch(63% 0.21 27); --color-accent-ink: oklch(13% 0.02 27); --color-focus: oklch(66% 0.2 27);
+  /* Seal: gold marks readouts, figures and the feedback path */
+  --color-gold: oklch(80% 0.125 82); --color-gold-dim: oklch(52% 0.08 82);
+  /* Field: the deep red of the closing band, with its own ink */
+  --color-field: oklch(40% 0.16 27); --color-field-ink: oklch(95% 0.008 85); --color-field-rule: oklch(55% 0.15 27);
+  --color-bar: oklch(12.5% 0.005 40 / 0.78);
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif; --font-body: "Archivo", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-display);
+  --stretch-display: 125%; --display-weight: 600;
+  --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.035em;
+}

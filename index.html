@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jnana Boyapati, robotics and machine learning engineer</title>
+  <meta name="description" content="Jnana Boyapati builds learning systems for robots: LLM-guided policy search for a quadruped, visual odometry and autonomous driving in simulation.">
+  <meta name="theme-color" content="#080605">
+  <meta property="og:title" content="Jnana Boyapati, robotics and machine learning engineer">
+  <meta property="og:description" content="LLM-guided policy search, reinforcement learning, visual odometry and autonomous driving in simulation.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="bar" aria-label="Primary">
+    <div class="container bar__in">
+      <a class="bar__mark" href="#top" aria-label="Jnana Boyapati, back to the top">Jnana Boyapati</a>
+      <ul class="bar__links">
+        <li><a href="#research">Quadruped</a></li>
+        <li><a href="#leap-vo">Odometry</a></li>
+        <li><a href="#carla">Driving</a></li>
+        <li><a href="#specs">Specs</a></li>
+      </ul>
+      <a class="btn btn--bar" href="mailto:jnanavenkatasubhash1@gmail.com">Email</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- Hero: the name, one sentence, the actions, and the lineup of three projects -->
+    <header class="hero" data-hero>
+      <div class="container hero__in">
+        <div class="hero__text">
+          <h1 class="hero__name"><span class="hero__word"><span>Jnana</span></span> <span class="hero__word"><span>Boyapati</span></span></h1>
+          <div class="hero__row">
+            <p class="lead hero__line">ML and robotics engineer: quadruped motion, visual odometry, autonomous driving.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="mailto:jnanavenkatasubhash1@gmail.com">Email Jnana</a>
+              <a class="btn btn--quiet" href="assets/Jnana_Boyapati_Resume.pdf">Résumé, PDF</a>
+            </div>
+          </div>
+        </div>
+
+        <ol class="lineup" aria-label="Three projects on this page">
+          <li class="lineup__item" style="--i: 0">
+            <a class="lineup__link" href="#research">
+              <span class="lineup__n">1</span>
+              <span class="lineup__name">Quadruped policy search</span>
+              <span class="lineup__line">LLM-written keyframes, scored in MuJoCo</span>
+              <span class="lineup__meta">Ongoing research</span>
+            </a>
+          </li>
+          <li class="lineup__item" style="--i: 1">
+            <a class="lineup__link" href="#leap-vo">
+              <span class="lineup__n">2</span>
+              <span class="lineup__name">LEAP-VO, rebuilt</span>
+              <span class="lineup__line">Visual-odometry training from the CVPR 2024 paper</span>
+              <span class="lineup__meta">Team of two</span>
+            </a>
+          </li>
+          <li class="lineup__item" style="--i: 2">
+            <a class="lineup__link" href="#carla">
+              <span class="lineup__n">3</span>
+              <span class="lineup__name">Driving in CARLA</span>
+              <span class="lineup__line">Behavioral cloning, then Soft Actor-Critic</span>
+              <span class="lineup__meta">Team of two</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </header>
+
+    <!-- Project 1: the marker, the head, the research loop running, then a pinned run through its four stages -->
+    <section class="chapter" id="research" aria-labelledby="research-h">
+      <div class="container chapter__intro">
+        <p class="marker" data-reveal><span class="marker__n">Project 1 of 3</span><span class="marker__title">LLM-guided policy search for quadruped motion</span><span class="marker__meta">Ongoing research</span></p>
+        <div class="chapter__head">
+          <h2 id="research-h">Keyframes written by a language model</h2>
+          <p class="lead">I adapted an LLM-centered policy-search framework for a simulated Unitree quadruped.</p>
+        </div>
+        <div class="chapter__loop">
+        <figure class="loop" data-loop aria-labelledby="loop-cap">
+          <ol class="loop__stations" aria-label="Diagram of the LLM-guided policy search loop">
+            <li class="loop__station keep-motion" style="--i: 0"><span class="loop__label">Task, in plain language</span></li>
+            <li class="loop__station keep-motion" style="--i: 1"><span class="loop__label">LLM writes keyframes</span></li>
+            <li class="loop__station keep-motion" style="--i: 2"><span class="loop__label">Restricted code execution</span></li>
+            <li class="loop__station keep-motion" style="--i: 3"><span class="loop__label">MuJoCo rollout</span></li>
+            <li class="loop__station keep-motion" style="--i: 4"><span class="loop__label">Decomposed reward</span></li>
+          </ol>
+          <div class="loop__track" aria-hidden="true">
+            <span class="loop__tick" style="--x: 9.5%"></span>
+            <span class="loop__tick" style="--x: 29.75%"></span>
+            <span class="loop__tick" style="--x: 50%"></span>
+            <span class="loop__tick" style="--x: 70.25%"></span>
+            <span class="loop__tick" style="--x: 90.5%"></span>
+            <span class="loop__runner loop__runner--out keep-motion"><span class="loop__packet"></span></span>
+            <span class="loop__runner loop__runner--back keep-motion"><span class="loop__packet loop__packet--gold"></span></span>
+            <span class="loop__runner loop__runner--up keep-motion"><span class="loop__packet loop__packet--gold"></span></span>
+            <span class="loop__head"></span>
+            <span class="loop__return-label">Feedback into the next prompt</span>
+          </div>
+          <figcaption class="loop__foot">
+            <p id="loop-cap" class="visually-hidden">The research loop: a task in plain language, an LLM writes keyframes, restricted code execution, a MuJoCo rollout, a decomposed reward, and feedback into the next prompt.</p>
+            <button class="btn btn--quiet btn--small" type="button" data-loop-toggle aria-label="Pause the diagram animation">Pause</button>
+          </figcaption>
+        </figure>
+        </div>
+      </div>
+      <div class="chapter__track">
+        <div class="chapter__pin">
+          <div class="container chapter__in">
+            <div class="chapter__count" aria-hidden="true">
+              <span><b>20</b><small>simulated tasks</small></span>
+              <span><b>3</b><small>reward terms, scored apart</small></span>
+              <span><b>5</b><small>external participants</small></span>
+            </div>
+            <ol class="chapter__steps">
+              <li class="chapter__step">
+                <h3>Prompt</h3>
+                <p>The LLM writes executable keyframes for 20 locomotion, balance and behavior tasks.</p>
+              </li>
+              <li class="chapter__step">
+                <h3>Integrate</h3>
+                <p>One configuration-driven pipeline, from prompt to feedback.</p>
+              </li>
+              <li class="chapter__step">
+                <h3>Score</h3>
+                <p>Reward split into displacement, lateral drift and pose stability, to help refine failures.</p>
+              </li>
+              <li class="chapter__step">
+                <h3>Compare</h3>
+                <p>Against CMA-ES, CEM and PI², and a blinded pilot with five external participants.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project: LEAP-VO, the variants and what each did -->
+    <section class="vo" id="leap-vo" aria-labelledby="vo-h">
+      <div class="container">
+        <p class="marker" data-reveal><span class="marker__n">Project 2 of 3</span><span class="marker__title">LEAP-VO training reconstruction and robustness study</span><span class="marker__meta">Team of two</span></p>
+        <div class="vo__head">
+          <h2 id="vo-h">Better losses found the missed scenes</h2>
+          <p class="lead">We reconstructed a training pipeline for the CVPR 2024 visual-odometry system from its paper and evaluation code.</p>
+        </div>
+
+        <div class="vo__data" data-reveal>
+          <div class="vo__stage">
+            <span class="vo__label">Trained on</span>
+            <span class="vo__set">Kubric</span>
+          </div>
+          <span class="vo__line" aria-hidden="true"></span>
+          <div class="vo__stage">
+            <span class="vo__label">Benchmarked on</span>
+            <span class="vo__set">MPI Sintel</span>
+            <span class="vo__set">Replica</span>
+            <span class="vo__set">TartanAir-Shibuya</span>
+          </div>
+        </div>
+
+        <div class="vo__table-wrap">
+          <table class="vo__table">
+            <caption class="visually-hidden">Training variants tested on LEAP-VO and their outcomes</caption>
+            <thead>
+              <tr><th scope="col">Variant</th><th scope="col">What changed</th><th scope="col">Outcome</th></tr>
+            </thead>
+            <tbody>
+              <tr data-reveal style="--i: 0">
+                <th scope="row">Binary cross-entropy</th>
+                <td data-label="What changed">Reproduced baseline for visibility and dynamic-track prediction</td>
+                <td data-label="Outcome" class="vo__out">Missed some scenes</td>
+              </tr>
+              <tr data-reveal style="--i: 1">
+                <th scope="row">GCE and truncated GCE</th>
+                <td data-label="What changed">Generalized cross-entropy and its truncated form</td>
+                <td data-label="Outcome" class="vo__out vo__out--gain">Recovered every scene the baseline missed</td>
+              </tr>
+              <tr data-reveal style="--i: 2">
+                <th scope="row">CoTracker v3 backbone</th>
+                <td data-label="What changed">Point tracker swapped in</td>
+                <td data-label="Outcome" class="vo__out">More computation, no downstream gain</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project: CARLA, the pipeline as a diagram with its two training starts -->
+    <section class="drive" id="carla" aria-labelledby="drive-h">
+      <div class="container">
+        <p class="marker" data-reveal><span class="marker__n">Project 3 of 3</span><span class="marker__title">Behavioral cloning and reinforcement learning for autonomous driving</span><span class="marker__meta">Team of two</span></p>
+      </div>
+      <div class="container drive__in">
+        <div class="drive__text">
+          <h2 id="drive-h">Cloned first, or learned from scratch?</h2>
+          <p class="lead">A closed-loop driving pipeline in CARLA, trained both ways and compared.</p>
+          <fieldset class="seg">
+            <legend class="visually-hidden">Training start</legend>
+            <div class="seg__row">
+              <span class="seg__opt"><input type="radio" name="start" id="start-cloned" value="cloned" checked><label for="start-cloned">Cloned start</label></span>
+              <span class="seg__opt"><input type="radio" name="start" id="start-scratch" value="scratch"><label for="start-scratch">From scratch</label></span>
+            </div>
+          </fieldset>
+          <div class="drive__notes" aria-live="polite">
+            <p class="drive__note drive__note--cloned">Demonstrations first, then Soft Actor-Critic on the reward.</p>
+            <p class="drive__note drive__note--scratch">Soft Actor-Critic alone, from random weights, on the same reward.</p>
+          </div>
+        </div>
+
+        <figure class="rig" aria-labelledby="rig-cap" data-reveal>
+          <div class="rig__grid">
+            <span class="rig__head rig__head--in">Observes</span>
+            <span class="rig__head rig__head--policy">Policy</span>
+            <span class="rig__head rig__head--out">Continuous controls</span>
+            <ul class="rig__in">
+              <li>RGB camera</li>
+              <li>Vehicle state</li>
+              <li>Traffic signals</li>
+              <li>Obstacle proximity</li>
+            </ul>
+            <div class="rig__policy">
+              <div class="rig__variant rig__variant--cloned">
+                <span class="rig__from">Behavioral cloning</span>
+                <span class="rig__then" aria-hidden="true"></span>
+                <span class="rig__to">Soft <span class="nobr">Actor-Critic</span></span>
+              </div>
+              <div class="rig__variant rig__variant--scratch">
+                <span class="rig__from rig__from--ghost">Random weights</span>
+                <span class="rig__then" aria-hidden="true"></span>
+                <span class="rig__to">Soft <span class="nobr">Actor-Critic</span></span>
+              </div>
+            </div>
+            <ul class="rig__out">
+              <li>Steering</li>
+              <li>Throttle</li>
+            </ul>
+          </div>
+          <div class="rig__reward">
+            <span class="rig__head">Reward</span>
+            <ul>
+              <li>Lane adherence</li>
+              <li>Progress</li>
+              <li>Collision avoidance</li>
+              <li>Traffic-rule compliance</li>
+            </ul>
+          </div>
+          <figcaption id="rig-cap" class="visually-hidden">Diagram of the CARLA driving pipeline: four observations feed the policy, which outputs continuous steering and throttle; four reward terms train it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Specs: education and the toolkit -->
+    <section class="specs" id="specs" aria-labelledby="specs-h">
+      <div class="container">
+        <h2 id="specs-h">Trained at ASU and VIT-AP</h2>
+
+        <div class="edu">
+          <article class="edu__item" data-reveal style="--i: 0">
+            <h3>Arizona State University</h3>
+            <p>M.S. Robotics and Autonomous Systems, AI concentration</p>
+            <p class="edu__when"><time datetime="2026-05">May 2026</time></p>
+          </article>
+          <article class="edu__item" data-reveal style="--i: 1">
+            <h3>VIT-AP University</h3>
+            <p>B.Tech. Computer Science and Engineering, Robotics specialization</p>
+            <p class="edu__when"><time datetime="2020">2020</time> to <time datetime="2024">2024</time></p>
+          </article>
+        </div>
+
+        <dl class="kit">
+          <div class="kit__group" data-reveal style="--i: 0">
+            <dt>Languages</dt>
+            <dd><ul><li>Python</li><li>MATLAB</li></ul></dd>
+          </div>
+          <div class="kit__group" data-reveal style="--i: 1">
+            <dt>ML frameworks</dt>
+            <dd><ul><li>PyTorch</li><li>TensorFlow</li><li>Stable-Baselines3</li></ul></dd>
+          </div>
+          <div class="kit__group" data-reveal style="--i: 2">
+            <dt>ML and robotics</dt>
+            <dd><ul><li>Reinforcement learning</li><li>Behavioral cloning</li><li>Computer vision</li><li>Visual odometry</li><li>Reward design</li></ul></dd>
+          </div>
+          <div class="kit__group" data-reveal style="--i: 3">
+            <dt>Simulation and systems</dt>
+            <dd><ul><li>MuJoCo</li><li>CARLA</li><li>Linux</li><li>Git</li><li>SLURM</li></ul></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Close: the contact, on the deep red field -->
+    <section class="close" id="contact" aria-labelledby="close-h">
+      <div class="container close__in">
+        <h2 id="close-h">Let’s talk quadrupeds, odometry and driving</h2>
+        <a class="close__mail" href="mailto:jnanavenkatasubhash1@gmail.com">jnanavenkatasubhash1<wbr>@gmail.com</a>
+        <ul class="close__links">
+          <li><a href="https://www.linkedin.com/in/jnanaboyapati" rel="noopener">LinkedIn</a></li>
+          <li><a href="assets/Jnana_Boyapati_Resume.pdf">Résumé, PDF</a></li>
+        </ul>
+        <p class="close__where">Based in Tempe, Arizona.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot__in">
+      <p class="foot__mark">Jnana Venkata Subhash Boyapati</p>
+      <p class="foot__note">2026</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
