@@ -1,5 +1,5 @@
 /* Hallmark · shape: launch reel (name over the running system, a pinned research chapter with live readouts, evidence table, a diagram with two training starts, spec sheet, red close) · genre: modern-minimal · theme: custom · job: hire · idea: "An engineer released like a machine: each project shown as the system it is, running" · vibe: "launch night, black instrument, red signal, gold readouts"
- * paper: oklch(12.5% 0.005 40) · accent: oklch(63% 0.21 27) red signal with oklch(80% 0.125 82) gold seal and an oklch(40% 0.16 27) closing field · display: Archivo at 125% width, 600 · body: Archivo 400 and 500 · hero: the name at poster scale over a lineup of the three projects, centred in its screen · nav: launch bar, wordmark left, three section links and one action right, sticky translucent, the action turns red past the hero · footer: colophon line · imagery: none, diagrams of the real systems · signature: the LLM policy-search loop running at the head of project 1 · motion: dynamic by request
+ * paper: oklch(12.5% 0.005 40) · accent: oklch(63% 0.21 27) red signal with oklch(80% 0.125 82) gold seal and an oklch(40% 0.16 27) closing field · display: Archivo at 125% width, 600 · body: Archivo 400 and 500 · hero: the name at poster scale beside the owner's portrait, centred in its screen, with the three-project lineup just under it · nav: launch bar, wordmark left, three section links and one action right, sticky translucent, the action turns red past the hero · footer: colophon line · imagery: the owner's two portraits (hero and close), diagrams of the real systems · signature: the LLM policy-search loop running at the head of project 1 · motion: dynamic by request
  * axes: dark/grotesk-sans/warm · posture: full-palette (field black, signal red, seal gold, ink) · contrast: pass · fold: pass · deal: none, custom by the user's palette · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, the page moves more than Hallmark's one-reveal norm because the user asked for a dynamic launch page; every motion sits on structure (hero entrance, the loop, one pinned chapter, one reveal) and reduced motion gets the finished page */
 /* Hallmark · dismissed 23 · the red fill is the launch bar's Email button, a 44px control, not a viewport-scale surface */
@@ -47,17 +47,24 @@ li, dt, dd, td, th, figcaption { text-wrap: pretty; }
 
 /* ---------- Hero ---------- */
 .hero { display: grid; min-height: calc(100svh - var(--nav-h)); padding-block: var(--space-2xl) var(--space-xl); }
-.hero__in { display: grid; align-content: center; gap: var(--space-3xl); }
+.hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; align-content: center; }
+.hero__text { grid-column: 1 / span 7; }
+/* The portrait: five columns, never taller than the screen under the bar */
+.hero__portrait { grid-column: 8 / span 5; justify-self: end; width: min(100%, calc((100svh - var(--nav-h) - var(--space-2xl) - var(--space-xl)) * 0.8)); animation: settle 700ms var(--ease-out) 200ms both; }
+.hero__portrait::before { content: ""; position: absolute; z-index: 1; left: 0; top: calc(-1 * var(--space-sm)); width: var(--space-3xl); height: 3px; background: var(--color-accent); }
 .hero__name { font-size: var(--text-display); font-stretch: var(--stretch-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 0.92; max-width: none; text-wrap: balance; }
 .hero__word { display: inline-block; overflow: clip; padding-block-end: 0.12em; margin-block-end: -0.12em; vertical-align: top; }
 .hero__word > span { display: inline-block; animation: rise 760ms var(--ease-out) both; }
 .hero__word + .hero__word > span { animation-delay: 70ms; }
-.hero__row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; margin-top: var(--space-xl); }
+.hero__row { display: grid; gap: var(--space-lg); margin-top: var(--space-xl); }
 .hero__line { animation: settle 600ms var(--ease-out) 180ms both; }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm); animation: settle 600ms var(--ease-out) 240ms both; }
-/* The lineup: the three projects as links, so a visitor sees what the page holds and can jump to each */
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--space-sm); animation: settle 600ms var(--ease-out) 240ms both; }
+/* Portraits: the owner's own photographs, natural colour, square edges, a faint inset ring */
+.portrait { position: relative; margin: 0; }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
+/* The lineup: the three projects as links, right under the first screen */
+.lineup-band { padding-top: var(--space-xl); }
 .lineup { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; padding: 0; list-style: none; }
-.lineup__item { animation: settle 600ms var(--ease-out) both; animation-delay: calc(300ms + var(--i) * 60ms); }
 .lineup__link { position: relative; display: grid; grid-template-columns: 2ch minmax(0, 1fr); column-gap: var(--space-md); row-gap: var(--space-2xs); height: 100%; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); text-decoration: none; }
 .lineup__link::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-long) var(--ease-out); }
 .lineup__link:hover::before, .lineup__link:focus-visible::before { transform: none; }
@@ -303,13 +310,16 @@ html:not(.js) [data-loop-toggle] { display: none; }
 /* ---------- Close ---------- */
 .close { padding-block: var(--section-gap-s); background: var(--color-field); color: var(--color-field-ink); }
 .close__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: center; }
-.close h2 { grid-column: 1 / span 8; }
-.close__mail { grid-column: 1 / -1; justify-self: start; font-family: var(--font-display); font-size: clamp(1.75rem, 1.25rem + 2.5vw, 4rem); font-stretch: 112%; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; overflow-wrap: anywhere; text-decoration-thickness: 2px; text-underline-offset: 0.14em; text-decoration-color: var(--color-field-rule); transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.close__text { grid-column: 1 / span 8; display: grid; gap: var(--space-xl); }
+.close__portrait { grid-column: 10 / span 3; }
+.close__portrait img { outline-color: var(--color-field-rule); }
+.close__foot { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: var(--space-xs) var(--space-xl); }
+.close__mail { justify-self: start; font-family: var(--font-display); font-size: clamp(1.75rem, 0.75rem + 2.4vw, 3rem); font-stretch: 112%; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; overflow-wrap: anywhere; text-decoration-thickness: 2px; text-underline-offset: 0.14em; text-decoration-color: var(--color-field-rule); transition: text-decoration-color var(--dur-short) var(--ease-out); }
 .close__mail:hover { text-decoration-color: var(--color-gold); }
-.close__links { grid-column: 1 / span 6; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: 0; padding: 0; list-style: none; }
+.close__links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: 0; padding: 0; list-style: none; }
 .close__links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration-color: var(--color-field-rule); }
 .close__links a:hover { text-decoration-color: var(--color-gold); }
-.close__where { grid-column: 8 / -1; justify-self: end; display: inline-flex; align-items: center; min-height: 44px; }
+.close__where { display: inline-flex; align-items: center; min-height: 44px; }
 .close :focus-visible { outline-color: var(--color-field-ink); }
 .close ::selection { background: var(--color-paper); color: var(--color-ink); }
 
@@ -326,18 +336,18 @@ html:not(.js) [data-loop-toggle] { display: none; }
 /* ---------- Responsive ---------- */
 @media (max-width: 60rem) {
   .hero { min-height: 0; }
-  .hero__row { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .hero__actions { justify-content: flex-start; }
+  .hero__text, .hero__portrait { grid-column: 1 / -1; }
+  .hero__portrait { justify-self: start; width: min(100%, 22rem); margin-top: var(--space-xl); }
   .loop__station { padding: var(--space-md); }
   .loop__station::before { bottom: var(--space-md); right: var(--space-md); }
-  .chapter__head h2, .chapter__head .lead, .vo__head h2, .vo__head .lead, .drive__text, .rig, .close h2, .close__links, .close__where { grid-column: 1 / -1; }
+  .chapter__head h2, .chapter__head .lead, .vo__head h2, .vo__head .lead, .drive__text, .rig, .close__text, .close__portrait { grid-column: 1 / -1; }
+  .close__portrait { order: -1; width: min(100%, 14rem); }
   .chapter__head .lead { margin-top: var(--space-md); }
   .lineup { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .vo__head .lead { margin-top: var(--space-md); }
   .vo__data { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .vo__line { display: none; }
   .rig { margin-top: var(--space-xl); }
-  .close__where { justify-self: start; }
   .edu { grid-template-columns: minmax(0, 1fr); border-top: 0; }
   .edu__item, .edu__item + .edu__item { padding: var(--space-lg) 0 0; border-left: 0; border-top: 1px solid var(--color-rule); }
   .edu__item + .edu__item { margin-top: var(--space-xl); }

@@ -47,9 +47,17 @@
             </div>
           </div>
         </div>
+        <figure class="portrait hero__portrait">
+          <img src="assets/portrait-hero-960.webp" srcset="assets/portrait-hero-560.webp 560w, assets/portrait-hero-960.webp 960w" sizes="(min-width: 90rem) 528px, (min-width: 60.0625rem) calc(41.67vw - 72px), (min-width: 24rem) 22rem, calc(100vw - 32px)" width="960" height="1200" alt="Portrait of Jnana Boyapati" fetchpriority="high">
+        </figure>
+      </div>
+    </header>
 
-        <ol class="lineup" aria-label="Three projects on this page">
-          <li class="lineup__item" style="--i: 0">
+    <!-- The lineup: the three projects as links, right under the first screen -->
+    <nav class="lineup-band" aria-label="Projects on this page">
+      <div class="container">
+        <ol class="lineup">
+          <li class="lineup__item" data-reveal style="--i: 0">
             <a class="lineup__link" href="#research">
               <span class="lineup__n">1</span>
               <span class="lineup__name">Self-improving quadruped</span>
@@ -57,7 +65,7 @@
               <span class="lineup__meta">Ongoing research</span>
             </a>
           </li>
-          <li class="lineup__item" style="--i: 1">
+          <li class="lineup__item" data-reveal style="--i: 1">
             <a class="lineup__link" href="#leap-vo">
               <span class="lineup__n">2</span>
               <span class="lineup__name">LEAP-VO, rebuilt</span>
@@ -65,7 +73,7 @@
               <span class="lineup__meta">Team of two</span>
             </a>
           </li>
-          <li class="lineup__item" style="--i: 2">
+          <li class="lineup__item" data-reveal style="--i: 2">
             <a class="lineup__link" href="#carla">
               <span class="lineup__n">3</span>
               <span class="lineup__name">Driving in CARLA</span>
@@ -75,7 +83,7 @@
           </li>
         </ol>
       </div>
-    </header>
+    </nav>
 
     <!-- Project 1: the marker, the head, the self-improvement loop running, then a pinned run through what I did -->
     <section class="chapter" id="research" aria-labelledby="research-h">
@@ -301,13 +309,20 @@
     <!-- Close: the contact, on the deep red field -->
     <section class="close" id="contact" aria-labelledby="close-h">
       <div class="container close__in">
-        <h2 id="close-h">Let’s talk quadrupeds, odometry and driving</h2>
-        <a class="close__mail" href="mailto:jnanavenkatasubhash1@gmail.com">jnanavenkatasubhash1<wbr>@gmail.com</a>
-        <ul class="close__links">
-          <li><a href="https://www.linkedin.com/in/jnanaboyapati" rel="noopener">LinkedIn</a></li>
-          <li><a href="assets/Jnana_Boyapati_Resume.pdf">Résumé, PDF</a></li>
-        </ul>
-        <p class="close__where">Based in Tempe, Arizona.</p>
+        <div class="close__text">
+          <h2 id="close-h">Let’s talk quadrupeds, odometry and driving</h2>
+          <a class="close__mail" href="mailto:jnanavenkatasubhash1@gmail.com">jnanavenkatasubhash1<wbr>@gmail.com</a>
+          <div class="close__foot">
+            <ul class="close__links">
+              <li><a href="https://www.linkedin.com/in/jnanaboyapati" rel="noopener">LinkedIn</a></li>
+              <li><a href="assets/Jnana_Boyapati_Resume.pdf">Résumé, PDF</a></li>
+            </ul>
+            <p class="close__where">Based in Tempe, Arizona.</p>
+          </div>
+        </div>
+        <figure class="portrait close__portrait">
+          <img src="assets/portrait-contact-720.webp" srcset="assets/portrait-contact-480.webp 480w, assets/portrait-contact-720.webp 720w" sizes="(min-width: 60rem) 24vw, 14rem" width="720" height="900" alt="Jnana Boyapati in a navy suit and striped tie" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
   </main>
